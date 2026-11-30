@@ -105,7 +105,7 @@ class Station {
       aliases: parsedAliases,
       latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
       longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
-      zone: (json['zone'] as num?)?.toInt() ?? 1,
+      zone: int.tryParse(json['zone']?.toString() ?? '') ?? 1,
       description: json['description'] as String? ?? '',
       verificationStatus: json['verification_status'] as String? ?? 'demo',
       lines: parsedLines,

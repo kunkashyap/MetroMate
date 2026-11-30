@@ -324,7 +324,7 @@ def list_stations(limit: int = 50, offset: int = 0):
                     "aliases": r[3] or [],
                     "latitude": float(r[4]),
                     "longitude": float(r[5]),
-                    "zone": r[6],
+                    "zone": int(r[6]) if str(r[6]).isdigit() else 1,
                     "description": r[7],
                     "verification_status": r[8],
                 })
@@ -359,7 +359,7 @@ def search_stations(q: str = Query("")):
                     "aliases": r[3] or [],
                     "latitude": float(r[4]),
                     "longitude": float(r[5]),
-                    "zone": r[6],
+                    "zone": int(r[6]) if str(r[6]).isdigit() else 1,
                     "description": r[7],
                     "verification_status": r[8],
                 }
@@ -395,7 +395,7 @@ def nearby_stations(lat: float, lng: float, radius: float = 5000):
                     "aliases": r[3] or [],
                     "latitude": float(r[4]),
                     "longitude": float(r[5]),
-                    "zone": r[6],
+                    "zone": int(r[6]) if str(r[6]).isdigit() else 1,
                     "description": r[7],
                     "verification_status": r[8],
                 }
@@ -447,7 +447,7 @@ def get_station(station_id: str):
                 "aliases": row[3] or [],
                 "latitude": float(row[4]),
                 "longitude": float(row[5]),
-                "zone": row[6],
+                "zone": int(row[6]) if str(row[6]).isdigit() else 1,
                 "description": row[7],
                 "verification_status": row[8],
                 "lines": lines,
@@ -550,21 +550,27 @@ def plan_journey(req: Optional[JourneyPlanRequest] = None, from_station_id: str 
             stops = 5
             transfers = 0
             fare = calculate_fare(stops, transfers)
+            pref = req.preference if req else "fastest"
             result = {
-                "source_station": {"id": from_id, "name": st_dict[from_id]},
-                "destination_station": {"id": to_id, "name": st_dict[to_id]},
-                "total_duration_minutes": 15.0,
+                "source_station_id": from_id,
+                "destination_station_id": to_id,
+                "total_minutes": 15.0,
                 "total_stops": stops,
                 "total_transfers": transfers,
                 "fare_inr": fare,
-                "segments": [
+                "preference": pref,
+                "steps": [
                     {
+                        "type": "ride",
+                        "from_station_id": from_id,
+                        "from_station_name": st_dict[from_id],
+                        "to_station_id": to_id,
+                        "to_station_name": st_dict[to_id],
                         "line_name": "Yellow Line",
                         "line_color": "#FFD700",
-                        "from_station_name": st_dict[from_id],
-                        "to_station_name": st_dict[to_id],
-                        "stops_count": stops,
                         "duration_minutes": 15.0,
+                        "stops_count": stops,
+                        "is_transfer": False,
                     }
                 ],
             }
