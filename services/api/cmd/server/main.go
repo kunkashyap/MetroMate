@@ -24,6 +24,7 @@ import (
 	"github.com/metromate/api/internal/database"
 	"github.com/metromate/api/internal/journey"
 	"github.com/metromate/api/internal/middleware"
+	"github.com/metromate/api/internal/realtime"
 	"github.com/metromate/api/internal/reports"
 	"github.com/metromate/api/internal/stations"
 )
@@ -158,6 +159,9 @@ func main() {
 
 		// AI Assistant
 		v1.Post("/assistant/chat", assistantHandler.Chat)
+
+		// Realtime WebSockets for Community Reports and Crowd Updates
+		v1.Get("/ws", realtime.ServeWS)
 
 		// Authenticated Routes
 		v1.Group(func(authGroup chi.Router) {

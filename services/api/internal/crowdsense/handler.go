@@ -7,6 +7,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/metromate/api/internal/middleware"
+	"github.com/metromate/api/internal/realtime"
 )
 
 type Handler struct {
@@ -77,6 +78,8 @@ func (h *Handler) Submit(w http.ResponseWriter, r *http.Request) {
 		respondError(w, http.StatusInternalServerError, "failed to submit crowd report")
 		return
 	}
+
+	realtime.GetHub().Broadcast("crowd_updated", rep.StationID, rep)
 
 	respondJSON(w, http.StatusCreated, rep)
 }

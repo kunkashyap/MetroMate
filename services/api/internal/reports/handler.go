@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/metromate/api/internal/middleware"
+	"github.com/metromate/api/internal/realtime"
 )
 
 type Handler struct {
@@ -94,6 +95,9 @@ func (h *Handler) Create(w http.ResponseWriter, r *http.Request) {
 		respondError(w, http.StatusInternalServerError, "failed to create report")
 		return
 	}
+
+	// Broadcast report in real-time to active commuters
+	realtime.GetHub().Broadcast("report_created", rep.StationID, rep)
 
 	respondJSON(w, http.StatusCreated, rep)
 }
