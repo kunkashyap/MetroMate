@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/network/realtime_client.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/repositories.dart';
 import '../../../shared/widgets/common_widgets.dart';
@@ -29,12 +31,33 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> with Single
 
   bool _isLoading = true;
   String? _errorMessage;
+  StreamSubscription<RealtimeEvent>? _realtimeSub;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
     _loadStationData();
+    _initRealtime();
+  }
+
+  void _initRealtime() {
+    final client = RealtimeClient.instance;
+    client.connect(stationId: widget.stationId);
+    _realtimeSub = client.events.listen((event) {
+      if (!mounted) return;
+      if (event.stationId != null && event.stationId != widget.stationId) return;
+
+      if (event.eventType.startsWith('report')) {
+        _reportRepo.listReports(stationId: widget.stationId).then((updated) {
+          if (mounted) setState(() => _reports = updated);
+        }).catchError((_) {});
+      } else if (event.eventType.startsWith('crowd')) {
+        _crowdRepo.getStationCrowd(widget.stationId).then((updated) {
+          if (mounted) setState(() => _crowd = updated);
+        }).catchError((_) {});
+      }
+    });
   }
 
   Future<void> _loadStationData() async {
@@ -73,6 +96,8 @@ class _StationDetailsScreenState extends State<StationDetailsScreen> with Single
 
   @override
   void dispose() {
+    _realtimeSub?.cancel();
+    RealtimeClient.instance.disconnect();
     _tabController.dispose();
     super.dispose();
   }

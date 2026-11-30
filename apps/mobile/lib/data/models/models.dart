@@ -239,6 +239,7 @@ class RouteResult {
   final double totalMinutes;
   final int totalStops;
   final int totalTransfers;
+  final int fareINR;
   final List<RouteStep> steps;
   final String preference;
 
@@ -248,6 +249,7 @@ class RouteResult {
     required this.totalMinutes,
     required this.totalStops,
     required this.totalTransfers,
+    this.fareINR = 0,
     required this.steps,
     required this.preference,
   });
@@ -264,6 +266,7 @@ class RouteResult {
       totalMinutes: (json['total_minutes'] as num?)?.toDouble() ?? 0.0,
       totalStops: (json['total_stops'] as num?)?.toInt() ?? 0,
       totalTransfers: (json['total_transfers'] as num?)?.toInt() ?? 0,
+      fareINR: (json['fare_inr'] as num?)?.toInt() ?? 0,
       steps: parsedSteps,
       preference: json['preference'] as String? ?? 'fastest',
     );

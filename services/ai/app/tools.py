@@ -44,14 +44,15 @@ async def search_stations(query: str, backend_url: str) -> dict[str, Any]:
     try:
         async with _make_client(backend_url) as client:
             resp = await client.get(
-                "/api/v1/stations",
-                params={"q": query.strip(), "limit": 10},
+                "/api/v1/stations/search",
+                params={"q": query.strip()},
             )
             resp.raise_for_status()
             data = resp.json()
+            stations_list = data.get("data", [])
             return {
-                "stations": data.get("data", data.get("stations", [])),
-                "total": data.get("total", 0),
+                "stations": stations_list,
+                "total": len(stations_list) if isinstance(stations_list, list) else 0,
                 "query": query,
             }
     except httpx.HTTPStatusError as exc:
@@ -130,11 +131,11 @@ async def plan_journey(
 
     try:
         async with _make_client(backend_url, timeout=15.0) as client:
-            resp = await client.get(
-                "/api/v1/journey/plan",
-                params={
-                    "from": from_id,
-                    "to": to_id,
+            resp = await client.post(
+                "/api/v1/journeys/plan",
+                json={
+                    "from_station_id": from_id,
+                    "to_station_id": to_id,
                     "preference": preference,
                 },
             )

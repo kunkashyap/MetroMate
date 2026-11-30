@@ -50,6 +50,21 @@
 - Full REST API documentation in `docs/API_DOCUMENTATION.md`.
 - Widget and routing unit tests in `apps/mobile/test/` and `services/api/internal/journey/`.
 
+### Phase 7: Real-Time WebSocket Hub & Network Expansion ✅
+- In-memory WebSocket hub (`internal/realtime/hub.go`) using `gorilla/websocket` with station-filtered broadcast.
+- Event broadcasting on community report creation/confirmation and crowd level updates.
+- Expansion of Delhi Metro database network to 25 stations, 39 graph nodes, 60 rail edges, and 30 interchange edges (Migrations 004 & 005).
+- Coverage across Yellow, Blue, Red, Violet, Magenta, Pink, Green, and Airport Express lines.
+- Admin user seed (`admin@metromate.in`) for report moderation and management dashboard.
+
+### Phase 8: Fare Calculation & Mobile State Architecture ✅
+- Distance and stop-based DMRC fare slab estimation engine (`services/api/internal/journey/fare.go`).
+- Integrated fare computation (`FareINR`) across Go backend models, Dijkstra routing engine, and Flutter UI.
+- New `/api/v1/lines` endpoint for querying official metro line palettes and codes.
+- Comprehensive Flutter Riverpod provider suite (`apps/mobile/lib/core/providers/providers.dart`) managing auth, station intelligence, journey planning, and crowd data.
+- Flutter `RealtimeClient` with automatic exponential backoff reconnection and stream-based UI updates in `StationDetailsScreen`.
+- Refactored AI microservice tool bindings (`tools.py`) matching Go API endpoints.
+
 ---
 
 ## Verification Summary
@@ -57,7 +72,10 @@
 | Component | Status | Test Coverage |
 |---|---|---|
 | Routing Algorithm | Verified | Unit tests for same station, direct line, transfer, accessibility, and unreachable cases. |
+| Fare Calculation | Verified | DMRC fare slabs mapped to stop/transfer distances (₹10 to ₹60). |
 | Auth & Passwords | Verified | Unit tests for bcrypt hashing and JWT token claims & expiry. |
 | Station Models | Verified | Widget unit test covering JSON deserialization and color parsing. |
-| Migrations | Verified | Goose SQL migrations tested for clean Up/Down rollback. |
-| Mobile Navigation | Verified | Declarative GoRouter routing covering all 14 screens. |
+| Migrations | Verified | 5 SQL migrations applied to local PostgreSQL 18 with 25 stations & 90 total graph edges. |
+| Real-time WebSocket | Verified | Hub broadcasts `report_created`, `report_confirmed`, and `crowd_updated` with station filtering. |
+| AI Assistant Service | Verified | FastAPI running on `:8090` with tool-calling and deterministic fallback. |
+| Mobile Navigation | Verified | Declarative GoRouter routing covering all 14 screens with Riverpod state bindings. |

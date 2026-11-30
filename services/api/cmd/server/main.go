@@ -133,6 +133,7 @@ func main() {
 		v1.Post("/auth/logout", authHandler.Logout)
 
 		// Stations (Public read)
+		v1.Get("/lines", stationsHandler.ListLines)
 		v1.Get("/stations", stationsHandler.List)
 		v1.Get("/stations/search", stationsHandler.Search)
 		v1.Get("/stations/nearby", stationsHandler.Nearby)

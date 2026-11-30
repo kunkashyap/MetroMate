@@ -107,13 +107,24 @@ class _RouteResultsScreenState extends State<RouteResultsScreen> {
                         ],
                       ),
                       Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const Text('Total Stops', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                          const Text('Stops', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                           const SizedBox(height: 2),
                           Text(
                             '${r.totalStops}',
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.navyPrimary),
+                          ),
+                        ],
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          const Text('Est. Fare', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                          const SizedBox(height: 2),
+                          Text(
+                            '₹${r.fareINR > 0 ? r.fareINR : '--'}',
+                            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.tealAccent),
                           ),
                         ],
                       ),

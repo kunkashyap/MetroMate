@@ -107,6 +107,12 @@ class StationRepository {
     final list = response.data['data'] as List<dynamic>? ?? [];
     return list.map((f) => StationFacility.fromJson(f as Map<String, dynamic>)).toList();
   }
+
+  Future<List<MetroLine>> listLines() async {
+    final response = await _client.get('/lines');
+    final list = response.data['data'] as List<dynamic>? ?? [];
+    return list.map((l) => MetroLine.fromJson(l as Map<String, dynamic>)).toList();
+  }
 }
 
 class JourneyRepository {
