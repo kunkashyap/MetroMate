@@ -1,9 +1,15 @@
 -- +goose Up
 -- +goose StatementBegin
 
--- Enable required extensions
+-- Enable required extensions (PostGIS if available)
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
-CREATE EXTENSION IF NOT EXISTS "postgis";
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_available_extensions WHERE name = 'postgis') THEN
+        CREATE EXTENSION IF NOT EXISTS "postgis";
+    END IF;
+END $$;
 
 -- =====================================================
 -- USERS
@@ -59,7 +65,6 @@ CREATE TABLE IF NOT EXISTS stations (
     aliases             TEXT[]       NOT NULL DEFAULT '{}',
     latitude            NUMERIC(9,6) NOT NULL,
     longitude           NUMERIC(9,6) NOT NULL,
-    location            GEOGRAPHY(POINT, 4326),
     zone                VARCHAR(10),
     description         TEXT,
     verification_status VARCHAR(20)  NOT NULL DEFAULT 'demo'
@@ -68,10 +73,18 @@ CREATE TABLE IF NOT EXISTS stations (
     updated_at          TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_stations_location ON stations USING GIST(location);
+CREATE INDEX IF NOT EXISTS idx_stations_coords ON stations(latitude, longitude);
 CREATE INDEX IF NOT EXISTS idx_stations_name_fts ON stations USING GIN(
     to_tsvector('english', official_name || ' ' || display_name)
 );
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') THEN
+        ALTER TABLE stations ADD COLUMN IF NOT EXISTS location GEOGRAPHY(POINT, 4326);
+        CREATE INDEX IF NOT EXISTS idx_stations_location ON stations USING GIST(location);
+    END IF;
+END $$;
 
 -- =====================================================
 -- STATION LINE NODES
@@ -132,7 +145,6 @@ CREATE TABLE IF NOT EXISTS station_exits (
     exit_identifier      VARCHAR(10) NOT NULL,
     latitude             NUMERIC(9,6),
     longitude            NUMERIC(9,6),
-    location             GEOGRAPHY(POINT, 4326),
     nearby_landmark      TEXT,
     walking_notes        TEXT,
     accessibility_status VARCHAR(20) NOT NULL DEFAULT 'unknown'
@@ -142,6 +154,13 @@ CREATE TABLE IF NOT EXISTS station_exits (
     last_verified_at     TIMESTAMPTZ,
     created_at           TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') THEN
+        ALTER TABLE station_exits ADD COLUMN IF NOT EXISTS location GEOGRAPHY(POINT, 4326);
+    END IF;
+END $$;
 
 CREATE INDEX IF NOT EXISTS idx_exits_station ON station_exits(station_id);
 

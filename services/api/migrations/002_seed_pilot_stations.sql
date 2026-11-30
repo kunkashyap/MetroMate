@@ -29,14 +29,13 @@ ON CONFLICT (line_code) DO NOTHING;
 -- verification_status = 'demo' throughout.
 -- =====================================================
 
-INSERT INTO stations (id, official_name, display_name, aliases, latitude, longitude, location, zone, description, verification_status) VALUES
+INSERT INTO stations (id, official_name, display_name, aliases, latitude, longitude, zone, description, verification_status) VALUES
   (
     'b0000001-0000-0000-0000-000000000001',
     'Rajiv Chowk',
     'Rajiv Chowk',
     ARRAY['Connaught Place', 'CP Metro', 'Rajiv Chowk Metro'],
     28.6328, 77.2197,
-    ST_SetSRID(ST_MakePoint(77.2197, 28.6328), 4326)::geography,
     '1',
     'Major interchange station at Connaught Place, connecting Yellow and Blue lines. One of the busiest stations in the Delhi Metro network. [DEMO DATA]',
     'demo'
@@ -47,7 +46,6 @@ INSERT INTO stations (id, official_name, display_name, aliases, latitude, longit
     'Kashmere Gate',
     ARRAY['Kashmiri Gate', 'Kashmere Gate Metro'],
     28.6673, 77.2284,
-    ST_SetSRID(ST_MakePoint(77.2284, 28.6673), 4326)::geography,
     '1',
     'Major interchange station connecting Red, Yellow, and Violet lines. Gateway to Old Delhi. [DEMO DATA]',
     'demo'
@@ -58,7 +56,6 @@ INSERT INTO stations (id, official_name, display_name, aliases, latitude, longit
     'Hauz Khas',
     ARRAY['Hauz Khas Metro', 'HK Metro'],
     28.5431, 77.2066,
-    ST_SetSRID(ST_MakePoint(77.2066, 28.5431), 4326)::geography,
     '2',
     'Interchange station connecting Yellow and Magenta lines. Serves South Delhi residential and commercial areas. [DEMO DATA]',
     'demo'
@@ -69,7 +66,6 @@ INSERT INTO stations (id, official_name, display_name, aliases, latitude, longit
     'Central Secretariat',
     ARRAY['Secretariat Metro', 'CS Metro'],
     28.6151, 77.2097,
-    ST_SetSRID(ST_MakePoint(77.2097, 28.6151), 4326)::geography,
     '1',
     'Interchange station connecting Yellow and Violet lines. Serves government offices in Lutyens Delhi. [DEMO DATA]',
     'demo'
@@ -80,12 +76,18 @@ INSERT INTO stations (id, official_name, display_name, aliases, latitude, longit
     'Millennium City Centre',
     ARRAY['MCC', 'Gurugram Metro', 'Gurgaon Metro', 'Millennium City'],
     28.4595, 77.0266,
-    ST_SetSRID(ST_MakePoint(77.0266, 28.4595), 4326)::geography,
     '6',
     'Southern terminus of the Yellow Line, serving the Gurugram business district. [DEMO DATA]',
     'demo'
   )
 ON CONFLICT (id) DO NOTHING;
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_extension WHERE extname = 'postgis') THEN
+        UPDATE stations SET location = ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography;
+    END IF;
+END $$;
 
 -- =====================================================
 -- SEED: STATION LINE NODES

@@ -83,21 +83,24 @@ func (r *PgRepository) SearchStations(ctx context.Context, query string) ([]mode
 	return scanStations(rows)
 }
 
-// FindNearbyStations uses PostGIS ST_DWithin to find stations within radius meters.
+// FindNearbyStations finds stations within radiusMeters using spherical distance calculation.
 func (r *PgRepository) FindNearbyStations(ctx context.Context, lat, lng, radiusMeters float64) ([]models.Station, error) {
 	const q = `
 		SELECT id, official_name, display_name, aliases, latitude, longitude, zone,
 		       COALESCE(description, ''), verification_status,
-		       ST_Distance(
-		           ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography,
-		           ST_SetSRID(ST_MakePoint($2, $1), 4326)::geography
-		       ) AS distance_m
+		       (6371000 * acos(
+		           least(1.0, greatest(-1.0,
+		               cos(radians($1)) * cos(radians(latitude)) * cos(radians(longitude) - radians($2)) +
+		               sin(radians($1)) * sin(radians(latitude))
+		           ))
+		       )) AS distance_m
 		FROM stations
-		WHERE ST_DWithin(
-		    ST_SetSRID(ST_MakePoint(longitude, latitude), 4326)::geography,
-		    ST_SetSRID(ST_MakePoint($2, $1), 4326)::geography,
-		    $3
-		)
+		WHERE (6371000 * acos(
+		           least(1.0, greatest(-1.0,
+		               cos(radians($1)) * cos(radians(latitude)) * cos(radians(longitude) - radians($2)) +
+		               sin(radians($1)) * sin(radians(latitude))
+		           ))
+		       )) <= $3
 		ORDER BY distance_m
 		LIMIT 20`
 
