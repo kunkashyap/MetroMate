@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../data/models/models.dart';
 import '../../../data/repositories/repositories.dart';
 import '../../../shared/widgets/common_widgets.dart';
+import 'route_results_screen.dart';
 
 class JourneyPlannerScreen extends StatefulWidget {
   final String? initialFromId;
@@ -263,7 +263,7 @@ class _JourneyPlannerScreenState extends State<JourneyPlannerScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.error.withOpacity(0.1),
+                  color: AppColors.error.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(

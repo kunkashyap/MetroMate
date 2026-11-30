@@ -138,7 +138,7 @@ class _StationExplorerScreenState extends State<StationExplorerScreen> {
                           border: Border.all(color: Colors.white, width: 2),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.3),
+                              color: Colors.black.withValues(alpha: 0.3),
                               blurRadius: 4,
                             ),
                           ],
@@ -176,9 +176,9 @@ class _StationExplorerScreenState extends State<StationExplorerScreen> {
             right: 8,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-              color: Colors.white.withOpacity(0.85),
+              color: Colors.white.withValues(alpha: 0.85),
               child: const Text(
-                '© OpenStreetMap contributors',
+                'Â© OpenStreetMap contributors',
                 style: TextStyle(fontSize: 9, color: Colors.black87),
               ),
             ),

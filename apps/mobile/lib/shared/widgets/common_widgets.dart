@@ -28,9 +28,9 @@ class MetroLineBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.4), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.4), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -71,12 +71,12 @@ class VerificationBadge extends StatelessWidget {
 
     switch (status.toLowerCase()) {
       case 'verified':
-        bg = AppColors.success.withOpacity(0.12);
+        bg = AppColors.success.withValues(alpha: 0.12);
         fg = AppColors.success;
         label = 'Verified';
         break;
       case 'estimated':
-        bg = AppColors.warning.withOpacity(0.12);
+        bg = AppColors.warning.withValues(alpha: 0.12);
         fg = AppColors.warning;
         label = 'Estimated';
         break;
@@ -86,7 +86,7 @@ class VerificationBadge extends StatelessWidget {
         label = 'Community';
         break;
       default:
-        bg = Colors.grey.withOpacity(0.12);
+        bg = Colors.grey.withValues(alpha: 0.12);
         fg = Colors.grey.shade700;
         label = 'Demo Fixture';
     }
@@ -260,7 +260,7 @@ class EmptyStateView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: AppColors.textSecondary.withOpacity(0.5)),
+            Icon(icon, size: 48, color: AppColors.textSecondary.withValues(alpha: 0.5)),
             const SizedBox(height: 12),
             Text(
               title,

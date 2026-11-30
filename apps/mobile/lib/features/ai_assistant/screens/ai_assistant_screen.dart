@@ -151,7 +151,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
                         bottomRight: isUser ? const Radius.circular(2) : const Radius.circular(14),
                       ),
                       boxShadow: [
-                        BoxShadow(color: Colors.black.withOpacity(0.03), blurRadius: 4, offset: const Offset(0, 2)),
+                        BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 4, offset: const Offset(0, 2)),
                       ],
                     ),
                     child: Text(

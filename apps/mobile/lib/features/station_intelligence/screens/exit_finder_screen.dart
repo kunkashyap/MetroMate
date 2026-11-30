@@ -66,7 +66,7 @@ class _ExitFinderScreenState extends State<ExitFinderScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          _station != null ? 'Exits — ${_station!.displayName}' : 'Exit Finder',
+          _station != null ? 'Exits â€” ${_station!.displayName}' : 'Exit Finder',
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
         ),
       ),

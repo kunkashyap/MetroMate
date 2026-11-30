@@ -150,7 +150,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(j.label, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-                                    Text('${j.sourceName} → ${j.destinationName}',
+                                    Text('${j.sourceName} â†’ ${j.destinationName}',
                                         style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                                   ],
                                 ),
@@ -185,7 +185,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           subtitle: const Text('Strictly prioritize step-free paths and working lifts',
                               style: TextStyle(fontSize: 11)),
                           value: _accessibilityPreference,
-                          activeColor: AppColors.tealAccent,
+                          activeThumbColor: AppColors.tealAccent,
                           onChanged: (val) => setState(() => _accessibilityPreference = val),
                         ),
                         const Divider(height: 1),
@@ -212,7 +212,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     label: const Text('Sign Out', style: TextStyle(color: AppColors.error)),
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),
-                      side: BorderSide(color: AppColors.error.withOpacity(0.5)),
+                      side: BorderSide(color: AppColors.error.withValues(alpha: 0.5)),
                     ),
                   ),
                 ],

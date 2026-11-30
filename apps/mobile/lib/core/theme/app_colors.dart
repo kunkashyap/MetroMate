@@ -8,6 +8,14 @@ class AppColors {
   static const Color secondary = Color(0xFF203B5C);
   static const Color accent = Color(0xFF12A89D);
 
+  // Screen convenience aliases
+  static const Color navyPrimary = Color(0xFF14243A);
+  static const Color navySecondary = Color(0xFF203B5C);
+  static const Color tealAccent = Color(0xFF12A89D);
+  static const Color surfaceWhite = Color(0xFFFFFFFF);
+  static const Color surfaceCard = Color(0xFFFFFFFF);
+  static const Color backgroundLight = Color(0xFFF5F7FA);
+
   // Backgrounds
   static const Color background = Color(0xFFF5F7FA);
   static const Color surface = Color(0xFFFFFFFF);

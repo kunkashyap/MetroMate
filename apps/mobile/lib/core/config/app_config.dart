@@ -6,7 +6,7 @@ class AppConfig {
   static const String _baseUrlOverride =
       String.fromEnvironment('BASE_URL', defaultValue: '');
 
-  static const String baseUrl = _baseUrlOverride.isEmpty
+  static const String baseUrl = _baseUrlOverride == ''
       ? 'http://10.0.2.2:8080/api/v1'
       : _baseUrlOverride;
 

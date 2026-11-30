@@ -73,7 +73,7 @@ class _RouteResultsScreenState extends State<RouteResultsScreen> {
                 borderRadius: BorderRadius.circular(14),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.04),
+                    color: Colors.black.withValues(alpha: 0.04),
                     blurRadius: 10,
                     offset: const Offset(0, 2),
                   ),
@@ -123,7 +123,7 @@ class _RouteResultsScreenState extends State<RouteResultsScreen> {
                           const Text('Est. Fare', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
                           const SizedBox(height: 2),
                           Text(
-                            '₹${r.fareINR > 0 ? r.fareINR : '--'}',
+                            'â‚¹${r.fareINR > 0 ? r.fareINR : '--'}',
                             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: AppColors.tealAccent),
                           ),
                         ],
@@ -197,7 +197,7 @@ class _RouteResultsScreenState extends State<RouteResultsScreen> {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(
-                  color: iconColor.withOpacity(0.12),
+                  color: iconColor.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, color: iconColor, size: 16),

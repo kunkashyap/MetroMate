@@ -113,7 +113,7 @@ class _CrowdSenseScreenState extends State<CrowdSenseScreen> {
       selected: isSelected,
       label: Text(label, style: TextStyle(color: isSelected ? Colors.white : color, fontWeight: FontWeight.bold)),
       selectedColor: color,
-      backgroundColor: color.withOpacity(0.1),
+      backgroundColor: color.withValues(alpha: 0.1),
       onSelected: (_) => onSelect(val),
     );
   }
@@ -143,7 +143,7 @@ class _CrowdSenseScreenState extends State<CrowdSenseScreen> {
       backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
-          _station != null ? 'CrowdSense — ${_station!.displayName}' : 'CrowdSense',
+          _station != null ? 'CrowdSense â€” ${_station!.displayName}' : 'CrowdSense',
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
         ),
       ),
@@ -160,7 +160,7 @@ class _CrowdSenseScreenState extends State<CrowdSenseScreen> {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
-                        BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 10, offset: const Offset(0, 4)),
+                        BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 10, offset: const Offset(0, 4)),
                       ],
                     ),
                     child: Column(
@@ -169,7 +169,7 @@ class _CrowdSenseScreenState extends State<CrowdSenseScreen> {
                           width: 80,
                           height: 80,
                           decoration: BoxDecoration(
-                            color: gaugeColor.withOpacity(0.12),
+                            color: gaugeColor.withValues(alpha: 0.12),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(Icons.groups, size: 40, color: gaugeColor),
@@ -194,7 +194,7 @@ class _CrowdSenseScreenState extends State<CrowdSenseScreen> {
                             const Icon(Icons.shield_outlined, size: 14, color: AppColors.textSecondary),
                             const SizedBox(width: 6),
                             const Text(
-                              'Community-Powered • No Train Sensor Claims',
+                              'Community-Powered â€¢ No Train Sensor Claims',
                               style: TextStyle(fontSize: 11, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                             ),
                           ],

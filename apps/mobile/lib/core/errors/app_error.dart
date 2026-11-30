@@ -50,6 +50,7 @@ sealed class AppError implements Exception {
       case DioExceptionType.badCertificate:
         return const NetworkError(message: 'SSL certificate error.');
       case DioExceptionType.unknown:
+      default:
         if (e.message?.contains('SocketException') ?? false) {
           return const NetworkError(
               message: 'No internet connection. Please try again.');

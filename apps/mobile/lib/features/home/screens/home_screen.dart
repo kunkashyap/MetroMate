@@ -131,7 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Text(j.label, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13), maxLines: 1),
                               const SizedBox(height: 4),
-                              Text('${j.sourceName} → ${j.destinationName}',
+                              Text('${j.sourceName} â†’ ${j.destinationName}',
                                   style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
                                   maxLines: 1),
                             ],
@@ -337,7 +337,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Row(
