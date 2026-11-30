@@ -168,6 +168,7 @@ type RouteResult struct {
 	TotalMinutes         float64     `json:"total_minutes"`
 	TotalStops           int         `json:"total_stops"`
 	TotalTransfers       int         `json:"total_transfers"`
+	FareINR              int         `json:"fare_inr"`
 	Steps                []RouteStep `json:"steps"`
 	Preference           string      `json:"preference"`
 }

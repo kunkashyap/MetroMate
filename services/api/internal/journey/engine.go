@@ -379,12 +379,15 @@ func (g *Graph) PlanRoute(sourceStationID, destStationID string, pref RoutePrefe
 		IsTransfer:      false,
 	})
 
+	fare := CalculateFare(totalStops, totalTransfers)
+
 	return &models.RouteResult{
 		SourceStationID:      sourceStationID,
 		DestinationStationID: destStationID,
 		TotalMinutes:         math.Round(timeMap[bestDestNodeID]*10) / 10,
 		TotalStops:           totalStops,
 		TotalTransfers:       totalTransfers,
+		FareINR:              fare,
 		Steps:                steps,
 		Preference:           pref.Mode,
 	}, nil

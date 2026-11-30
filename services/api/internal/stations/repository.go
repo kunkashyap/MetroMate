@@ -19,6 +19,7 @@ type Repository interface {
 	GetStationLines(ctx context.Context, stationID string) ([]models.MetroLine, error)
 	GetStationExits(ctx context.Context, stationID string) ([]models.StationExit, error)
 	GetStationFacilities(ctx context.Context, stationID string) ([]models.StationFacility, error)
+	ListLines(ctx context.Context) ([]models.MetroLine, error)
 }
 
 // PgRepository is the PostgreSQL implementation of the station Repository.
@@ -127,6 +128,32 @@ func (r *PgRepository) FindNearbyStations(ctx context.Context, lat, lng, radiusM
 		return nil, fmt.Errorf("iterating nearby stations: %w", err)
 	}
 	return stations, nil
+}
+
+// ListLines returns all metro lines ordered by line_code.
+func (r *PgRepository) ListLines(ctx context.Context) ([]models.MetroLine, error) {
+	const q = `
+		SELECT id, line_name, line_code, official_color, status
+		FROM metro_lines
+		ORDER BY line_code`
+	rows, err := r.pool.Query(ctx, q)
+	if err != nil {
+		return nil, fmt.Errorf("listing metro lines: %w", err)
+	}
+	defer rows.Close()
+
+	var lines []models.MetroLine
+	for rows.Next() {
+		var l models.MetroLine
+		if err := rows.Scan(&l.ID, &l.LineName, &l.LineCode, &l.OfficialColor, &l.Status); err != nil {
+			return nil, fmt.Errorf("scanning metro line: %w", err)
+		}
+		lines = append(lines, l)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterating metro lines: %w", err)
+	}
+	return lines, nil
 }
 
 // GetStationByID returns a single station by its UUID.
@@ -250,4 +277,30 @@ func scanStations(rows pgx.Rows) ([]models.Station, error) {
 		return nil, fmt.Errorf("iterating stations: %w", err)
 	}
 	return stations, nil
+}
+
+// ListLines returns all metro lines ordered by line_code.
+func (r *PgRepository) ListLines(ctx context.Context) ([]models.MetroLine, error) {
+	const q = `
+		SELECT id, line_name, line_code, official_color, status
+		FROM metro_lines
+		ORDER BY line_code`
+	rows, err := r.pool.Query(ctx, q)
+	if err != nil {
+		return nil, fmt.Errorf("listing metro lines: %w", err)
+	}
+	defer rows.Close()
+
+	var lines []models.MetroLine
+	for rows.Next() {
+		var l models.MetroLine
+		if err := rows.Scan(&l.ID, &l.LineName, &l.LineCode, &l.OfficialColor, &l.Status); err != nil {
+			return nil, fmt.Errorf("scanning metro line: %w", err)
+		}
+		lines = append(lines, l)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("iterating metro lines: %w", err)
+	}
+	return lines, nil
 }

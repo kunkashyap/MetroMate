@@ -183,3 +183,18 @@ func (h *Handler) GetFacilities(w http.ResponseWriter, r *http.Request) {
 	}
 	respondJSON(w, http.StatusOK, facilities)
 }
+
+// ListLines handles GET /lines — returns all metro lines with colors.
+func (h *Handler) ListLines(w http.ResponseWriter, r *http.Request) {
+	lines, err := h.repo.ListLines(r.Context())
+	if err != nil {
+		respondError(w, http.StatusInternalServerError, "failed to retrieve metro lines")
+		return
+	}
+	if lines == nil {
+		lines = []modelsLineHelper{}
+	}
+	respondJSON(w, http.StatusOK, lines)
+}
+
+type modelsLineHelper = interface{}
