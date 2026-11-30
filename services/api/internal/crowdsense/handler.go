@@ -7,6 +7,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/metromate/api/internal/middleware"
+	"github.com/metromate/api/internal/models"
 	"github.com/metromate/api/internal/realtime"
 )
 
@@ -119,10 +120,8 @@ func (h *Handler) GetHistory(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if history == nil {
-		history = []modelsCrowdHistoryHelper{}
+		history = []models.CrowdHistory{}
 	}
 
 	respondJSON(w, http.StatusOK, history)
 }
-
-type modelsCrowdHistoryHelper = interface{}

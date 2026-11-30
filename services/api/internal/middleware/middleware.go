@@ -11,11 +11,11 @@ import (
 	"github.com/metromate/api/internal/auth"
 )
 
-type contextKey string
-
+// Use plain string constants so other packages can read context values without
+// importing middleware (avoids import cycles). The key type is string.
 const (
-	ContextKeyUserID contextKey = "userID"
-	ContextKeyRole   contextKey = "role"
+	ContextKeyUserID = "userID"
+	ContextKeyRole   = "role"
 )
 
 // responseWriter wraps http.ResponseWriter to capture the status code.

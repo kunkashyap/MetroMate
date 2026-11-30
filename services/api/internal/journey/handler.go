@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/metromate/api/internal/middleware"
+	"github.com/metromate/api/internal/models"
 )
 
 // Handler handles route planning and saved journeys.
@@ -141,13 +142,11 @@ func (h *Handler) ListSaved(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if journeys == nil {
-		journeys = []modelsSavedJourneyHelper{}
+		journeys = []models.SavedJourney{}
 	}
 
 	respondJSON(w, http.StatusOK, journeys)
 }
-
-type modelsSavedJourneyHelper = interface{}
 
 type saveJourneyRequest struct {
 	SourceStationID      string `json:"source_station_id"`

@@ -6,6 +6,7 @@ import (
 	"strconv"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/metromate/api/internal/models"
 )
 
 // Handler handles HTTP requests for stations.
@@ -85,13 +86,11 @@ func (h *Handler) Search(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if stations == nil {
-		stations = []modelsStationHelper{}
+		stations = []models.Station{}
 	}
 
 	respondJSON(w, http.StatusOK, stations)
 }
-
-type modelsStationHelper = interface{}
 
 // Nearby handles GET /stations/nearby?lat=&lng=&radius=
 func (h *Handler) Nearby(w http.ResponseWriter, r *http.Request) {
@@ -125,7 +124,7 @@ func (h *Handler) Nearby(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if stations == nil {
-		stations = []modelsStationHelper{}
+		stations = []models.Station{}
 	}
 
 	respondJSON(w, http.StatusOK, stations)
@@ -192,9 +191,7 @@ func (h *Handler) ListLines(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if lines == nil {
-		lines = []modelsLineHelper{}
+		lines = []models.MetroLine{}
 	}
 	respondJSON(w, http.StatusOK, lines)
 }
-
-type modelsLineHelper = interface{}

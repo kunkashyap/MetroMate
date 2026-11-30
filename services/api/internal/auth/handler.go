@@ -1,16 +1,21 @@
 package auth
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
 	"regexp"
 	"strings"
 	"time"
-
-	"github.com/metromate/api/internal/middleware"
 )
 
+// userIDFromContext extracts userID from request context.
+// Middleware stores it as a plain string key to avoid import cycles.
+func userIDFromContext(ctx context.Context) (string, bool) {
+	id, ok := ctx.Value("userID").(string)
+	return id, ok
+}
 var emailRegexp = regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
 
 // Handler holds the dependencies for auth HTTP handlers.
@@ -79,7 +84,7 @@ func respondError(w http.ResponseWriter, status int, msg string) {
 }
 
 func decodeJSON(r *http.Request, dst interface{}) error {
-	r.Body = http.MaxBytesReader(w, r.Body, 1<<20) // 1 MB limit
+	r.Body = http.MaxBytesReader(nil, r.Body, 1<<20) // 1 MB limit
 	dec := json.NewDecoder(r.Body)
 	dec.DisallowUnknownFields()
 	return dec.Decode(dst)
@@ -260,7 +265,7 @@ func (h *Handler) Logout(w http.ResponseWriter, r *http.Request) {
 
 // Me handles GET /users/me
 func (h *Handler) Me(w http.ResponseWriter, r *http.Request) {
-	userID, ok := middleware.UserIDFromContext(r.Context())
+	userID, ok := userIDFromContext(r.Context())
 	if !ok {
 		respondError(w, http.StatusUnauthorized, "unauthenticated")
 		return
@@ -277,7 +282,7 @@ func (h *Handler) Me(w http.ResponseWriter, r *http.Request) {
 
 // UpdateMe handles PATCH /users/me
 func (h *Handler) UpdateMe(w http.ResponseWriter, r *http.Request) {
-	userID, ok := middleware.UserIDFromContext(r.Context())
+	userID, ok := userIDFromContext(r.Context())
 	if !ok {
 		respondError(w, http.StatusUnauthorized, "unauthenticated")
 		return

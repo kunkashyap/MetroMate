@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/metromate/api/internal/middleware"
+	"github.com/metromate/api/internal/models"
 	"github.com/metromate/api/internal/realtime"
 )
 
@@ -116,13 +117,11 @@ func (h *Handler) List(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if reports == nil {
-		reports = []modelsReportHelper{}
+		reports = []models.CommunityReport{}
 	}
 
 	respondJSON(w, http.StatusOK, reports)
 }
-
-type modelsReportHelper = interface{}
 
 // GetByID handles GET /reports/{id}
 func (h *Handler) GetByID(w http.ResponseWriter, r *http.Request) {

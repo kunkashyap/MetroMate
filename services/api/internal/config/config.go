@@ -68,6 +68,11 @@ func getEnv(key, fallback string) string {
 	return fallback
 }
 
+// ServerAddress returns the address string for the HTTP server.
+func (c *Config) ServerAddress() string {
+	return ":" + c.Port
+}
+
 func splitAndTrim(s, sep string) []string {
 	parts := strings.Split(s, sep)
 	out := make([]string, 0, len(parts))
