@@ -1,0 +1,104 @@
+# MetroMate — Docker Compose
+# Run all services: docker compose up --build
+# Run only database: docker compose up db
+
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL 16 with PostGIS
+  # ---------------------------------------------------------------------------
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: metromate_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: metromate
+      POSTGRES_USER: metromate
+      POSTGRES_PASSWORD: metromate_dev
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/docker/postgres-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U metromate -d metromate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - metromate_net
+
+  # ---------------------------------------------------------------------------
+  # Go API backend
+  # ---------------------------------------------------------------------------
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+    container_name: metromate_api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      # Override DATABASE_URL to use Docker hostname
+      DATABASE_URL: postgres://metromate:metromate_dev@db:5432/metromate?sslmode=disable
+      API_PORT: "8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - metromate_net
+
+  # ---------------------------------------------------------------------------
+  # Python AI service
+  # ---------------------------------------------------------------------------
+  ai:
+    build:
+      context: ./services/ai
+      dockerfile: Dockerfile
+    container_name: metromate_ai
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    env_file:
+      - .env
+    environment:
+      # Override backend URL to use Docker hostname
+      AI_BACKEND_URL: http://api:8080
+      PORT: "8090"
+    depends_on:
+      - api
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8090/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    networks:
+      - metromate_net
+
+# ---------------------------------------------------------------------------
+# Named volumes
+# ---------------------------------------------------------------------------
+volumes:
+  postgres_data:
+    driver: local
+
+# ---------------------------------------------------------------------------
+# Networks
+# ---------------------------------------------------------------------------
+networks:
+  metromate_net:
+    driver: bridge

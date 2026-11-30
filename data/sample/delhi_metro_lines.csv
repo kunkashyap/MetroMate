@@ -1,0 +1,13 @@
+line_code,line_name,official_color,status
+RED,Red Line,#E63946,operational
+YELLOW,Yellow Line,#F4C430,operational
+BLUE,Blue Line,#2563EB,operational
+GREEN,Green Line,#16A34A,operational
+VIOLET,Violet Line,#7C3AED,operational
+ORANGE,Orange Line (Airport Express),#EA580C,operational
+MAGENTA,Magenta Line,#DB2777,operational
+PINK,Pink Line,#EC4899,operational
+GREY,Grey Line,#6B7280,operational
+AQUA,Aqua Line,#06B6D4,operational
+RAPID,Rapid Metro (Gurugram),#1E3A5F,operational
+GREEN_BRANCH,Green Branch Line,#4ADE80,operational

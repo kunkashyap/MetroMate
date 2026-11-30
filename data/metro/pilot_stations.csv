@@ -1,0 +1,6 @@
+station_id,official_name,display_name,latitude,longitude,zone,verification_status
+b0000001-0000-0000-0000-000000000001,Rajiv Chowk,Rajiv Chowk,28.6328,77.2197,1,demo
+b0000001-0000-0000-0000-000000000002,Kashmere Gate,Kashmere Gate,28.6673,77.2284,1,demo
+b0000001-0000-0000-0000-000000000003,Hauz Khas,Hauz Khas,28.5431,77.2066,2,demo
+b0000001-0000-0000-0000-000000000004,Central Secretariat,Central Secretariat,28.6151,77.2097,1,demo
+b0000001-0000-0000-0000-000000000005,Millennium City Centre Gurugram,Millennium City Centre,28.4595,77.0266,6,demo
